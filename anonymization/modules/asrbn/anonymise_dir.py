@@ -91,7 +91,7 @@ def process_data(dataset_path: Path, anon_level: str, results_dir: Path, setting
     model.eval()
     possible_targets = model.spk.copy() # For spk and utt anon_level random choice
 
-    source_utt2spk = read_kaldi_format(utt2spk)
+    source_utt2spk = {}
     out_spk2target = {} # For spk anon_level
 
 

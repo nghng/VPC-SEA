@@ -31,7 +31,8 @@ def asv_eval_speechbrain(eval_datasets, eval_data_dir, params, device, anon_data
             enroll_name = f'{enroll}{get_suffix(scenario[0])}'
             test_name = f'{trial}{get_suffix(scenario[1])}'
 
-            EER = asv.eer_compute(enrol_dir=eval_data_dir / enroll_name, test_dir=eval_data_dir / test_name,
+            EER = asv.eer_compute(enrol_dir=eval_data_dir / enroll_name,
+                                  test_dir=eval_data_dir / test_name,
                                   trial_runs_file=eval_data_dir / trial / 'trials')
             EER = round(EER * 100, 3)
 

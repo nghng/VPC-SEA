@@ -5,20 +5,26 @@ pipeline: mcadams
 anon_suffix: !ref _<pipeline>
 
 datasets:
-  - name: IEMOCAP_dev
-    data: IEMOCAP_dev
-  - name: IEMOCAP_test
-    data: IEMOCAP_test
-  - name: libri_dev
-    data: libri_dev
-    enrolls: [_enrolls]
-    trials: [_trials_f, _trials_m]
-  - name: libri_test
-    data: libri_test
-    enrolls: [_enrolls]
-    trials: [_trials_f, _trials_m]
-  - name: train-clean-360
-    data: train-clean-360
+  # - name: IEMOCAP_dev
+  #   data: IEMOCAP_dev
+  # - name: IEMOCAP_test
+  #   data: IEMOCAP_test
+  # - name: libri_dev
+  #   data: libri_dev
+  #   enrolls: [_enrolls]
+  #   trials: [_trials_f, _trials_m]
+  # - name: libri_test
+  #   data: libri_test
+  #   enrolls: [_enrolls]
+  #   trials: [_trials_f, _trials_m]
+  # - name: train-clean-360
+  #   data: train-clean-360
+  # - name: audioset-ge15
+  #   data: audioset-ge15
+  # - name: audioset-ge15-enroll
+  #   data: audioset-ge15-enroll
+  - name: audioset-ge15-enhanced
+    data: audioset-ge15-enhanced    
 
 modules:
   anon_suffix: !ref <anon_suffix>
@@ -29,4 +35,5 @@ modules:
   shiftLengthinms: 10
   seed: 0
   # anon_level_spk: [IEMOCAP_test, IEMOCAP_dev, libri_dev, libri_test]
-  anon_level_utt: [train-clean-360, IEMOCAP_test, IEMOCAP_dev, libri_dev, libri_test]
+  # anon_level_utt: [train-clean-360, IEMOCAP_test, IEMOCAP_dev, libri_dev, libri_test]
+  anon_level_utt: [audioset-ge15, libri_dev, libri_test, audioset-ge15-enroll, audioset-ge15-enhanced]

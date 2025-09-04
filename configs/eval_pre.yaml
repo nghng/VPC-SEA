@@ -23,9 +23,9 @@ datasets:
 eval_steps:  # all metrics in this list will be computed in the evaluation. Remove entry to skip
   privacy:
     - asv
-  utility:
-    - asr
-    - ser
+  # utility:
+  #   - asr
+  #   - ser
 
 privacy:
   asv:

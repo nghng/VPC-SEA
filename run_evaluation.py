@@ -9,6 +9,7 @@ import time
 import shutil
 import itertools
 from datetime import datetime
+import pandas as pd
 
 parser = ArgumentParser()
 parser.add_argument('--config', default='config_eval.yaml')
@@ -88,7 +89,7 @@ def save_result_summary(out_path, results_dict, config):
 
 
 if __name__ == '__main__':
-    check_dependencies('requirements.txt')
+    # check_dependencies('requirements.txt')
     multiprocessing.set_start_method("fork",force=True)
 
     params = parse_yaml(Path(args.config), overrides=json.loads(args.overwrite))
@@ -145,6 +146,10 @@ if __name__ == '__main__':
                             raise ValueError(f"{name} is missing an ASV enrolls/trials split")
                         eval_pairs.extend([(f'{d["data"]}{enroll}', f'{d["data"]}{trial}')
                                           for enroll, trial in itertools.product(d['enrolls'], d['trials'])])
+                
+                data = pd.DataFrame(eval_pairs, columns=['label_of_file_1', 'label_of_file_2'])
+                data.to_csv("/home/hungle/Workspace/Datasets/AudioSet/extracted_f_huggingface/labels/mcadam/libri/label_raw.csv", index=False)
+                
                 asv_results = evaluate_asv(eval_datasets=eval_pairs, eval_data_dir=eval_data_dir,
                                            params=asv_params, device=device,  model_dir=model_dir,
                                            anon_data_suffix=anon_suffix)
@@ -214,3 +219,4 @@ if __name__ == '__main__':
         now = datetime.strftime(datetime.today(), "%d-%m-%y_%H:%M")
         results_summary_path = params.get('results_summary_path', Path('exp', 'results_summary', now))
         save_result_summary(out_path=results_summary_path, results_dict=results, config=params)
+SpeakerAnonymization/Voice-Privacy-Challenge-2024/data/libri_dev_trials_f_sttts

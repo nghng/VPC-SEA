@@ -8,7 +8,7 @@ import torchaudio
 import io
 import os
 import subprocess
-
+from torchaudio import transforms
 logger = logging.getLogger(__name__)
 
 def read_kaldi_format(filename, return_as_dict=True, values_as_string=False):
@@ -45,6 +45,7 @@ def load_wav_from_scp(wav, frame_offset: int = 0,  num_frames: int = -1):
     Returns:
         out_feats: torch.tensor array dtype float32 (default)
     """
+    target_sr = 16000
     if isinstance(wav, list):
         wav = " ".join(str(x) for x in wav)
     if wav.strip().endswith("|"):
@@ -61,7 +62,11 @@ def load_wav_from_scp(wav, frame_offset: int = 0,  num_frames: int = -1):
             raise IOError("Error processing wav file: {}\n{}".format(wav, e))
     else:
         sample, sr = torchaudio.backend.soundfile_backend.load(wav, frame_offset=frame_offset, num_frames=num_frames)
-
+        
+    if sr != target_sr:
+        resampler = transforms.Resample(orig_freq=sr, new_freq=target_sr)
+        sample = resampler(sample)
+        sr = target_sr # Update the sample rate to the target
     return sample, sr
 
 def read_table(filename, names, sep=' ', dtype=None):

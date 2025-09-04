@@ -5,20 +5,26 @@ pipeline: nac
 anon_suffix: !ref _<pipeline>
 
 datasets:
-  - name: IEMOCAP_dev
-    data: IEMOCAP_dev
-  - name: IEMOCAP_test
-    data: IEMOCAP_test
-  - name: libri_dev
-    data: libri_dev
-    enrolls: [_enrolls]
-    trials: [_trials_f, _trials_m]
-  - name: libri_test
-    data: libri_test
-    enrolls: [_enrolls]
-    trials: [_trials_f, _trials_m]
-  - name: train-clean-360
-    data: train-clean-360
+  # - name: IEMOCAP_dev
+  #   data: IEMOCAP_dev
+  # - name: IEMOCAP_test
+  #   data: IEMOCAP_test
+  # - name: libri_dev
+  #   data: libri_dev
+  #   enrolls: [_enrolls]
+  #   trials: [_trials_f, _trials_m]
+  # - name: libri_test
+  #   data: libri_test
+  #   enrolls: [_enrolls]
+  #   trials: [_trials_f, _trials_m]
+  # - name: train-clean-360
+  #   data: train-clean-360
+  # - name: audioset-ge15
+  #   data: audioset-ge15
+  # - name: audioset-ge15-enroll
+  #   data: audioset-ge15-enroll
+  # - name: audioset-ge15-enhanced
+  #   data: audioset-ge15-enhanced
 
 modules:
   model:
